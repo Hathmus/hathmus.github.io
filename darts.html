@@ -65,9 +65,18 @@ body::after{
   box-shadow:inset 0 1px 0 var(--edge-lit), 0 20px 50px -30px rgba(0,0,0,.9)}
 
 header{position:relative;padding:11vh 0 4vh;text-align:center}
-.back{font-family:'EB Garamond',serif;font-variant:small-caps;letter-spacing:.2em;
-  font-size:.8rem;color:var(--linen-dim);text-decoration:none;border-bottom:1px solid var(--edge)}
-.back:hover,.back:focus-visible{color:var(--moss);border-color:var(--moss)}
+.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin-bottom:8px}
+.nav a,.nav span{
+  font-family:'EB Garamond',serif;font-variant:small-caps;letter-spacing:.2em;
+  font-size:.95rem;color:var(--linen-dim);text-decoration:none;
+  padding:11px 24px;border:1px solid var(--edge);border-right-width:0;
+  background:var(--glass);
+  transition:color .3s,background-color .3s,border-color .3s}
+.nav a:last-child,.nav span:last-child{border-right-width:1px}
+.nav a:hover,.nav a:focus-visible{color:var(--linen);background:var(--glass-2);border-color:var(--edge-lit)}
+.nav a.home{color:var(--moss)}
+.nav span.here{color:var(--deep);background:var(--moss);border-color:var(--moss)}
+@media(max-width:600px){.nav a,.nav span{font-size:.85rem;padding:9px 16px}}
 h1{font-family:'EB Garamond',serif;font-weight:500;
   font-size:clamp(2rem,5.6vw,3.2rem);letter-spacing:.04em;line-height:1.08;margin-top:26px}
 .standfirst{max-width:58ch;margin:20px auto 0;color:var(--linen-dim);font-size:1.02rem}
@@ -191,7 +200,12 @@ footer .n{font-family:'EB Garamond',serif;font-style:italic}
 
 <header>
   <div class="wrap">
-    <a class="back" href="/">back to hathmus</a>
+    <nav class="nav">
+      <a class="home" href="/">&larr; hathmus.com</a>
+      <a href="/#films">the films</a>
+      <a href="/#book">the book</a>
+      <span class="here">the arcade</span>
+    </nav>
     <h1>Three Men Who Skewed the Record</h1>
     <p class="standfirst">A chronologist, a physician and a librarian. Between them they settled what year it was, where north was, and which old documents were genuine — and the answers have been left where they put them.</p>
     <p class="howto">Throw a dart at a man. Each hit tells you more about him. Four hits and he has nothing left to give.</p>
