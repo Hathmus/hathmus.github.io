@@ -227,6 +227,10 @@ h2{font-family:'EB Garamond',serif;font-weight:500;
 .series button[aria-pressed="true"]{color:var(--deep);background:var(--moss);border-color:var(--moss)}
 .series button .k{font-variant:normal;letter-spacing:0;font-size:.72rem;opacity:.7;margin-left:7px}
 .film[hidden]{display:none}
+.series-link{margin:-22px 0 30px;font-family:'EB Garamond',serif;font-style:italic;
+  color:var(--linen-dim);font-size:.93rem}
+.series-link a{color:var(--moss);text-decoration:none;border-bottom:1px solid var(--edge)}
+.series-link a:hover,.series-link a:focus-visible{border-color:var(--moss)}
 
 /* ---------- method ---------- */
 .method{padding:46px 48px}
@@ -357,6 +361,21 @@ footer .n{font-family:'EB Garamond',serif;font-style:italic}
   <div class="wrap">
     <div class="sec-head"><span class="label">the films</span><hr class="rule"></div>
     <!-- new-films -->
+
+    <article class="film pane" data-series="Tartaria Explored">
+      <a class="case" href="https://youtu.be/_uNaignqgkY">
+        <img src="https://img.youtube.com/vi/_uNaignqgkY/maxresdefault.jpg" alt="The Paintings That Don&rsquo;t Belong" loading="lazy">
+        <span class="fog"></span>
+        <span class="wipe">wipe the glass</span>
+      </a>
+      <div class="plate">
+        <div class="spec">2026 &middot; remastered</div>
+        <h2>The Paintings That Don&rsquo;t Belong</h2>
+        <div class="subtitle">Pompeii &amp; the Laoco&ouml;n</div>
+        <p><span class="drop">Are the capriccio painters inventing ruins, or recording them?</span> Hubert Robert and the circle around him, painting antiquity in a state nobody else reports. The Laoco&ouml;n out of the ground at Rome in 1506 and into the hands of Julius II. Pompeii standing on Ortelius&rsquo;s map of 1574, against Mascolo&rsquo;s eyewitness account of 1633. The cut cliff at Terracina. Firearms in pictures of sieges that predate them by centuries. And the Old English poem that calls the ruins the work of giants.</p>
+        <a class="watch" href="https://youtu.be/_uNaignqgkY">Watch on YouTube</a>
+      </div>
+    </article>
 
     <article class="film pane" data-series="Tartaria Explored">
       <a class="case" href="https://youtu.be/32lwsahDjG0">
@@ -497,6 +516,12 @@ footer .n{font-family:'EB Garamond',serif;font-style:italic}
 
 <script>
 (function(){
+  const PLAYLISTS = {
+    "Tartaria Explored":            "https://www.youtube.com/playlist?list=PLd3wRjz_TKZN_LiKVfbDvtG5wjIj3Yj2l",
+    "Tartarian Timelines Explored": "https://www.youtube.com/playlist?list=PLd3wRjz_TKZOMlS23tEZt-2MHmwIXJxGw",
+    "Sky Miracles":                 "https://www.youtube.com/playlist?list=PLd3wRjz_TKZOUvtgRgbMQs9YJQQvQq3lx",
+    "The Mind":                     "https://www.youtube.com/playlist?list=PLd3wRjz_TKZON2ihsljL0CKfkVKghfQtV"
+  };
   const films = Array.from(document.querySelectorAll("#films .film"));
   if (films.length < 2) return;
   const order = [];
@@ -511,14 +536,14 @@ footer .n{font-family:'EB Garamond',serif;font-style:italic}
   const make = (label, key) => {
     const b = document.createElement("button");
     b.type = "button";
-    const n = key ? films.filter(f => (f.dataset.series || "One-offs") === key).length : films.length;
-    b.innerHTML = label + '<span class="k">' + n + '</span>';
+    b.textContent = label;
     b.setAttribute("aria-pressed", key ? "false" : "true");
     b.addEventListener("click", () => {
       bar.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
       films.forEach(f => {
         f.hidden = key ? (f.dataset.series || "One-offs") !== key : false;
       });
+      if (window.__seriesLink) window.__seriesLink(key);
     });
     return b;
   };
@@ -526,6 +551,17 @@ footer .n{font-family:'EB Garamond',serif;font-style:italic}
   order.forEach(k => bar.appendChild(make(k, k)));
   const head = document.querySelector("#films .sec-head");
   head.parentNode.insertBefore(bar, head.nextSibling);
+
+  const link = document.createElement("p");
+  link.className = "series-link";
+  link.hidden = true;
+  bar.parentNode.insertBefore(link, bar.nextSibling);
+  window.__seriesLink = (key) => {
+    const u = key && PLAYLISTS[key];
+    if (!u) { link.hidden = true; return; }
+    link.innerHTML = 'The whole <a href="' + u + '">' + key + ' playlist</a> is on YouTube.';
+    link.hidden = false;
+  };
 })();
 </script>
 
